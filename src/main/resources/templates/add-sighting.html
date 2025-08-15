@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Adicionar Avistamento de OVNI</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Adicionar Avistamento de OVNI</h1>
+    <form action="#" th:action="@{/add-sighting}" th:object="${sighting}" method="post">
+        <div>
+            <label for="location">Localização:</label>
+            <input type="text" id="location" th:field="*{location}" required />
+        </div>
+        <div>
+            <label for="dateTime">Data e Hora:</label>
+            <input type="datetime-local" id="dateTime" th:field="*{dateTime}" required />
+        </div>
+        <div>
+            <label for="color">Cor:</label>
+            <input type="text" id="color" th:field="*{color}" required />
+        </div>
+        <div>
+            <label for="shape">Formato:</label>
+            <select id="shape" th:field="*{shape}" required>
+                <option value="DISC">Disco</option>
+                <option value="SPHERE">Esfera</option>
+                <option value="TRIANGLE">Triângulo</option>
+                <option value="OTHER">Outro</option>
+            </select>
+        </div>
+        <div>
+            <label for="quantity">Quantidade:</label>
+            <input type="number" id="quantity" th:field="*{quantity}" required />
+        </div>
+        <div>
+            <button type="submit">Enviar</button>
+        </div>
+    </form>
+    <a href="#" th:href="@{/}">Voltar ao Início</a>
+</body>
+</html>

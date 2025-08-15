@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Avistamentos de OVNI</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Avistamentos de OVNI</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Localização</th>
+                <th>Data e Hora</th>
+                <th>Cor</th>
+                <th>Formato</th>
+                <th>Quantidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="sighting : ${sightings}">
+                <td th:text="${sighting.location}"></td>
+                <td th:text="${#dates.format(sighting.dateTime, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${sighting.color}"></td>
+                <td th:text="${sighting.shape == 'DISC' ? 'Disco' : (sighting.shape == 'SPHERE' ? 'Esfera' : (sighting.shape == 'TRIANGLE' ? 'Triângulo' : 'Outro'))}"></td>
+                <td th:text="${sighting.quantity}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="/add-sighting">Adicionar Novo Avistamento</a>
+    <br><br>
+    <a href="/">Voltar ao Início</a>
+</body>
+</html>

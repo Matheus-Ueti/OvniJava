@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Avistamentos de OVNI</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Bem-vindo ao Registro de Avistamentos de OVNI</h1>
+        <nav>
+            <a th:href="@{/add-sighting}">Adicionar Novo Avistamento</a>
+            <a th:href="@{/sightings-list}">Ver Avistamentos</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Últimos Avistamentos</h2>
+        <p>Confira os últimos avistamentos de OVNI reportados pelos usuários!</p>
+    </main>
+    <footer>
+        <p>&copy; 2023 Aplicação de Avistamentos de OVNI</p>
+    </footer>
+</body>
+</html>
